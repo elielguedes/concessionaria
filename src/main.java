@@ -42,9 +42,7 @@ public class main {
                 int portas = sc.nextInt();
                 sc.nextLine();
 
-                Carro c = new Carro(modelo, marca, portas);
-
-                c.addMotor(motor);
+                Carro c = new Carro(modelo, marca, portas, motor);
 
                 cp.addVeiculo(c);
 
@@ -54,9 +52,7 @@ public class main {
                 int cilindrada = sc.nextInt();
                 sc.nextLine();
 
-                Moto m = new Moto(modelo, marca, cilindrada);
-
-                m.addMotor(motor);
+                Moto m = new Moto(modelo, marca, cilindrada, motor);
 
                 cp.addVeiculo(m);
 
@@ -79,11 +75,7 @@ public class main {
 
             Veiculo ve = cp.getVeiculo().get(i);
 
-            System.out.println(
-                    "Venda do veículo "
-                            + ve.getModelo()
-                            + " aprovada? (true/false)"
-            );
+            System.out.println("Venda do veículo "+ ve.getModelo()+ " aprovada? (true/false)");
 
             Boolean status = sc.nextBoolean();
             sc.nextLine();
@@ -120,18 +112,11 @@ public class main {
                 System.out.println("Cilindradas: " + moto.getCilindradas());
             }
 
-            System.out.println("Motores:");
-
-            for(Motor mo : ve.getMotor()) {
-
-                System.out.println("Potência: " + mo.getPower());
-                System.out.println("Combustível: " + mo.getTipo());
-            }
-
-            System.out.println(
-                    "Status da venda: "
-                            + (status ? "APROVADA" : "REPROVADA")
-            );
+            System.out.println("\n ---- Motores --- \n");
+            Motor mo = null;
+            System.out.println("Potência: " + ve.getMotor().getPower());
+            System.out.println("Combustível: " + ve.getMotor().getTipo());
+            System.out.println("Status da venda: " + (status ? "APROVADA" : "REPROVADA"));
         }
 
         System.out.println("\nGerente: " + gerente.getNome());

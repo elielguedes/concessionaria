@@ -1,14 +1,13 @@
-import java.util.*;
 
 class Veiculo {
     private String modelo;
     private String marca;
-    private List<Motor> motor;
+    private Motor motor;
 
-    public Veiculo(String modelo , String marca){
+    public Veiculo(String modelo , String marca , Motor motor){
         this.modelo = modelo;
         this.marca = marca;
-        this.motor = new ArrayList<>();
+        this.motor = motor;
     }
 
     public String getModelo(){
@@ -27,12 +26,8 @@ class Veiculo {
         this.marca = marca;
     }
 
-    public List<Motor> getMotor(){
+    public Motor getMotor(){
         return motor;
-    }
-
-    public void addMotor(Motor m){
-        motor.add(m);
     }
 
 }

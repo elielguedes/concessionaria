@@ -1,8 +1,8 @@
 class Moto extends Veiculo{
     private int cilindradas;
 
-    public Moto(String modelo , String marca , int cilindradas){
-        super(modelo , marca);
+    public Moto(String modelo , String marca , int cilindradas, Motor motor){
+        super(modelo , marca , motor);
         this.cilindradas = cilindradas;
     }
 
